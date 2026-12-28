@@ -1,33 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="utf-8">
+    <meta name="description" content="Latihan deploy situs statis: halaman profil dan blog HTML/CSS/JS vanilla.">
     <title>Profile - Firmansyah Mukti Wijaya</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="asset/css/styleVALUEJS.css">
-    <style>
-        /* Tambahkan CSS tambahan di sini jika diperlukan */
-
-        /* Style untuk section loading */
-        #loading {
-            width: 80%;
-            margin-left: 10%;
-            margin-right: 10%;
-            margin-top: 60px;
-            border-radius: 6px;
-            background-color: #ffffff;
-            box-shadow: 0 0 7px 0px rgba(136, 136, 136, 0.2);
-            text-align: center;
-            padding-top: 20px;
-            padding-bottom: 20px;
-        }
-
-        #loading .paragraf {
-            margin: 20px;
-            font-size: 80pt;
-            color: #888888;
-            bor
-        }
-    </style>
 </head>
 <body>
     <nav>
@@ -36,23 +14,18 @@
         </div>
         <ul id="menu">
             <li>
-                <i class="fa fa-home"></i>
                 <a href="index.html">HOME</a>    
             </li>
             <li>
-                <i class="fa fa-user"></i>
                 <a href="#">PRODUCT</a>
             </li>
             <li>
-                <i class="fa fa-image"></i>
                 <a href="#">GALLERY</a>
             </li>
             <li>
-                <i class="fa fa-blog"></i> 
                 <a href="blog.html">BLOG</a>
             </li>
             <li>
-                <i class="fa fa-inventory"></i>
                 <a href="#">INVENTORY</a>
             </li>
         </ul>
@@ -60,7 +33,7 @@
 
     <section id="box-profile">
         <div class="img-profile">
-            <div class="photo" style="background-image: url('asset/image/download.jpeg');"></div>
+            <div class="photo" role="img" aria-label="Foto profil Firmansyah Mukti Wijaya" style="background-image: url('asset/image/download.jpeg');"></div>
         </div>
         <div class="description">
             <h1 id="pName">Firmansyah Mukti Wijaya</h1>
@@ -95,31 +68,31 @@
     <section id="input-form">
         <form method="GET" action="#">
             <div class="form">
-                <label>Nama</label>
+                <label for="inpName">Nama</label>
                 <input id="inpName" type="text" name="nama" placeholder="masukkan nama anda">
             </div>   
             <div class="form">
-                <label>Role</label>
+                <label for="inpRole">Role</label>
                 <input id="inpRole" type="text" name="role">
             </div>  
             <div class="form">
-                <label>Availability</label>
+                <label for="inpAvailability">Availability</label>
                 <input id="inpAvailability" type="text" name="Availability">
             </div>  
             <div class="form">
-                <label>Usia</label>
+                <label for="inpUsia">Usia</label>
                 <input id="inpUsia" type="number" name="usia">
             </div>  
             <div class="form">
-                <label>Lokasi</label>
+                <label for="inpLokasi">Lokasi</label>
                 <input id="inpLokasi" type="text" name="lokasi">
             </div>  
             <div class="form">
-                <label>Years Experience</label>
+                <label for="inpYears">Years Experience</label>
                 <input id="inpYears" type="number" name="experience">
             </div>  
             <div class="form">
-                <label>Email</label>
+                <label for="inpEmail">Email</label>
                 <input id="inpEmail" type="email" name="email">
             </div>            
             <div class="form">
@@ -139,13 +112,13 @@
                 formMenu.style.display = "none";
             }
 
-            var name = document.getElementById("pName").innerHTML;
-            var role = document.getElementById("pRole").innerHTML;
-            var available = document.getElementById("pAvailable").innerHTML;
-            var usia = document.getElementById("pAge").innerHTML;
-            var lokasi = document.getElementById("pLocation").innerHTML;
-            var experience = document.getElementById("pExperience").innerHTML;
-            var email = document.getElementById("pEmail").innerHTML;
+            var name = document.getElementById("pName").textContent;
+            var role = document.getElementById("pRole").textContent;
+            var available = document.getElementById("pAvailable").textContent;
+            var usia = document.getElementById("pAge").textContent;
+            var lokasi = document.getElementById("pLocation").textContent;
+            var experience = document.getElementById("pExperience").textContent;
+            var email = document.getElementById("pEmail").textContent;
 
             document.getElementById("inpName").value = name;
             document.getElementById("inpRole").value = role;
@@ -167,26 +140,26 @@
 
             // replace if field is value filled
             if (newName.length > 0) {
-                document.getElementById("pName").innerHTML = newName;
+                document.getElementById("pName").textContent = newName;
             }
             if (newRole.length > 0) {
-                document.getElementById("pRole").innerHTML = newRole;
+                document.getElementById("pRole").textContent = newRole;
             }
             if (newAvailability.length > 0) {
-                document.getElementById("pAvailable").innerHTML = newAvailability;
+                document.getElementById("pAvailable").textContent = newAvailability;
             }
             if (newUsia.length > 0) {
-                document.getElementById("pAge").innerHTML = newUsia + " Tahun";
+                document.getElementById("pAge").textContent = newUsia + " Tahun";
             }
             if (newLokasi.length > 0) {
-                document.getElementById("pLocation").innerHTML = newLokasi;
+                document.getElementById("pLocation").textContent = newLokasi;
             }
             if (newYears.length > 0) {
-                document.getElementById("pExperience").innerHTML = newYears + " Tahun";
+                document.getElementById("pExperience").textContent = newYears + " Tahun";
             }
             if (newEmail.length > 0) {
                 if (newEmail.indexOf("@") != -1) {
-                    document.getElementById("pEmail").innerHTML = newEmail;
+                    document.getElementById("pEmail").textContent = newEmail;
                 } else {
                     alert("Email is not valid!");
                 }
@@ -232,25 +205,25 @@
 
         // Mengubah konten dalam "box-profile" berdasarkan parameter URL
         if (nama) {
-            document.getElementById("pName").innerHTML = nama;
+            document.getElementById("pName").textContent = nama;
         }
         if (role) {
-            document.getElementById("pRole").innerHTML = role;
+            document.getElementById("pRole").textContent = role;
         }
         if (availability) {
-            document.getElementById("pAvailable").innerHTML = availability;
+            document.getElementById("pAvailable").textContent = availability;
         }
         if (usia) {
-            document.getElementById("pAge").innerHTML = usia + " Tahun";
+            document.getElementById("pAge").textContent = usia + " Tahun";
         }
         if (lokasi) {
-            document.getElementById("pLocation").innerHTML = lokasi;
+            document.getElementById("pLocation").textContent = lokasi;
         }
         if (experience) {
-            document.getElementById("pExperience").innerHTML = experience + " Tahun";
+            document.getElementById("pExperience").textContent = experience + " Tahun";
         }
         if (email) {
-            document.getElementById("pEmail").innerHTML = email;
+            document.getElementById("pEmail").textContent = email;
         }
 
     </script>

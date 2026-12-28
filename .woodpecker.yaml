@@ -2,5 +2,8 @@ steps:
   - name: smoke
     image: alpine:3.20
     commands:
-      - echo "local CI smoke ok"
-      - ls -la
+      - test -f index.html && test -f blog.html && test -f asset/css/styleVALUEJS.css && test -f asset/image/download.jpeg
+      - grep -q '<!DOCTYPE html>' index.html && grep -q '<!DOCTYPE html>' blog.html
+      - grep -q 'asset/css/styleVALUEJS.css' index.html && grep -q 'asset/css/styleVALUEJS.css' blog.html
+      - "! grep -rn innerHTML index.html blog.html"
+      - echo "static checks ok"
