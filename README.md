@@ -8,7 +8,7 @@ Repo latihan/personal. Isi terakhir sebelum audit 2026-12-28 adalah commit 2023-
 
 ## Isi
 
-- `index.html` — halaman profil; form edit profil bekerja di sisi klien dan nilai awal bisa diisi lewat parameter URL (`nama`, `role`, `Availability`, `usia`, `lokasi`, `experience`, `email`).
+- `index.html` — halaman profil; form edit profil bekerja di sisi klien dan nilai awal bisa diisi lewat parameter URL (`nama`, `role`, `availability` (varian lama `Availability` tetap diterima), `usia`, `lokasi`, `experience`, `email`).
 - `blog.html` — halaman blog contoh (isi masih lorem ipsum).
 - `asset/css/styleVALUEJS.css` — stylesheet bersama kedua halaman.
 - `asset/image/download.jpeg` — foto profil.
