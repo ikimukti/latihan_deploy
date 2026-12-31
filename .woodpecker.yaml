@@ -1,6 +1,6 @@
 steps:
   - name: smoke
-    image: alpine:3.20
+    image: alpine:3.25.1
     commands:
       - test -f index.html && test -f blog.html && test -f asset/css/styleVALUEJS.css && test -f asset/image/download.jpeg
       - grep -q '<!DOCTYPE html>' index.html && grep -q '<!DOCTYPE html>' blog.html
