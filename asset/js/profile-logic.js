@@ -37,18 +37,31 @@
 
     // Validasi form edit profil: pesan error atau null bila valid.
     // Semua field wajib; email harus valid; usia/years angka 1-3 digit.
-    function validasiForm(v) {
-        if (!v.name || !v.role || !v.availability || !v.usia ||
-            !v.lokasi || !v.years || !v.email) {
-            return "Mohon isi semua field!";
+    // Detail validasi: {field, message} atau null. Field menunjuk
+    // input pertama yang salah agar UI bisa aria-invalid + fokus.
+    function validasiFormDetail(v) {
+        var wajib = ["name", "role", "availability", "usia",
+                     "lokasi", "years", "email"];
+        for (var i = 0; i < wajib.length; i++) {
+            if (!String(v[wajib[i]] || "").trim()) {
+                return { field: wajib[i], message: "Mohon isi semua field!" };
+            }
         }
-        if (!angkaUrlValid(String(v.usia)) || !angkaUrlValid(String(v.years))) {
-            return "Usia dan pengalaman harus angka!";
+        if (!angkaUrlValid(String(v.usia))) {
+            return { field: "usia", message: "Usia harus angka!" };
+        }
+        if (!angkaUrlValid(String(v.years))) {
+            return { field: "years", message: "Pengalaman harus angka!" };
         }
         if (!emailValid(v.email)) {
-            return "Email tidak valid!";
+            return { field: "email", message: "Email tidak valid!" };
         }
         return null;
+    }
+
+    function validasiForm(v) {
+        var d = validasiFormDetail(v);
+        return d ? d.message : null;
     }
 
     var api = {
@@ -56,7 +69,8 @@
         angkaUrlValid: angkaUrlValid,
         emailValid: emailValid,
         getUrlParameterFrom: getUrlParameterFrom,
-        validasiForm: validasiForm
+        validasiForm: validasiForm,
+        validasiFormDetail: validasiFormDetail
     };
 
     if (typeof module !== "undefined" && module.exports) {

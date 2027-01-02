@@ -68,3 +68,42 @@ test("semua id getElementById ada di index.html", () => {
     assert.ok(html.indexOf("profile-logic.js") < html.indexOf("profile.js"));
     assert.ok(html.indexOf("profile-logic.js") !== -1);
 });
+
+test("validasiFormDetail menunjuk field pertama yang salah", () => {
+    const valid = { name: "Budi", role: "Dev", availability: "Full Time",
+        usia: "21", lokasi: "Kediri", years: "5", email: "a@b.id" };
+    assert.equal(logic.validasiFormDetail(valid), null);
+    assert.equal(logic.validasiFormDetail({ ...valid, name: "  " }).field, "name");
+    assert.equal(logic.validasiFormDetail({ ...valid, usia: "x" }).field, "usia");
+    assert.equal(logic.validasiFormDetail({ ...valid, email: "rusak" }).field, "email");
+});
+
+test("markup: main/skip-link/disclosure/foto img/form satu jalur", () => {
+    const root = path.join(__dirname, "..");
+    const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const blog = fs.readFileSync(path.join(root, "blog.html"), "utf8");
+    const css = fs.readFileSync(path.join(root, "asset/css/styleVALUEJS.css"), "utf8");
+    const js = fs.readFileSync(path.join(root, "asset/js/profile.js"), "utf8");
+    for (const html of [index, blog]) {
+        assert.match(html, /<main id="isi-utama">/);
+        assert.match(html, /class="skip-link" href="#isi-utama"/);
+    }
+    assert.match(index, /<img class="photo" src="asset\/image\/download\.jpeg" alt=/);
+    assert.doesNotMatch(css, /background-image/);
+    assert.match(css, /object-fit: cover/);
+    assert.doesNotMatch(css, /^\s*nav\s*\{/m); // navbar ter-scope halaman profil
+    assert.match(css, /\.halaman-profil nav\{/);
+    assert.match(index, /id="btnMenu" aria-expanded="false" aria-controls="menu"/);
+    assert.match(index, /id="btnEdit" aria-expanded="false" aria-controls="input-form"/);
+    assert.match(index, /<section id="input-form" hidden>/);
+    assert.match(index, /id="formError"[^>]*aria-live="polite"/);
+    assert.match(index, /<form id="formProfil" novalidate>/);
+    assert.match(index, /type="submit" id="btnSubmit"/);
+    assert.doesNotMatch(index, /method="GET"/);
+    assert.match(js, /addEventListener\("submit"/);
+    assert.match(js, /preventDefault\(\)/);
+    assert.doesNotMatch(js, /\balert\(/);
+    assert.doesNotMatch(js + index + blog, /innerHTML/);
+    // kurung CSS seimbang
+    assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length);
+});

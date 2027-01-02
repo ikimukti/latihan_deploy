@@ -1,12 +1,9 @@
 var formMenu = document.getElementById("input-form");
-formMenu.style.display = "none";
 
 function editForm() {
-    if (formMenu.style.display === "none") {
-        formMenu.style.display = "block";
-    } else {
-        formMenu.style.display = "none";
-    }
+    formMenu.hidden = !formMenu.hidden;
+    document.getElementById("btnEdit").setAttribute(
+        "aria-expanded", String(!formMenu.hidden));
 
     var name = document.getElementById("pName").textContent;
     var role = document.getElementById("pRole").textContent;
@@ -23,7 +20,7 @@ function editForm() {
     document.getElementById("inpLokasi").value = lokasi;
     document.getElementById("inpYears").value = ProfileLogic.parseAngka(experience);
     document.getElementById("inpEmail").value = email;
-    if (formMenu.style.display === "block") {
+    if (!formMenu.hidden) {
         document.getElementById("inpName").focus();
     }
 }
@@ -37,15 +34,29 @@ function simpanForm() {
     var newYears = document.getElementById("inpYears").value;
     var newEmail = document.getElementById("inpEmail").value;
 
-    // validasi dulu: jangan ubah profil sebagian
-    var error = ProfileLogic.validasiForm({
+    // validasi dulu: jangan ubah profil sebagian (issue #10);
+    // error inline aria-live + aria-invalid, bukan alert (issue #15).
+    var detail = ProfileLogic.validasiFormDetail({
         name: newName, role: newRole, availability: newAvailability,
         usia: newUsia, lokasi: newLokasi, years: newYears, email: newEmail
     });
-    if (error) {
-        alert(error);
+    var idPerField = { name: "inpName", role: "inpRole",
+        availability: "inpAvailability", usia: "inpUsia",
+        lokasi: "inpLokasi", years: "inpYears", email: "inpEmail" };
+    var kotakError = document.getElementById("formError");
+    Object.keys(idPerField).forEach(function (k) {
+        document.getElementById(idPerField[k]).removeAttribute("aria-invalid");
+    });
+    if (detail) {
+        kotakError.textContent = detail.message;
+        kotakError.hidden = false;
+        var salah = document.getElementById(idPerField[detail.field]);
+        salah.setAttribute("aria-invalid", "true");
+        salah.focus();
         return;
     }
+    kotakError.textContent = "";
+    kotakError.hidden = true;
     document.getElementById("pName").textContent = newName;
     document.getElementById("pRole").textContent = newRole;
     document.getElementById("pAvailable").textContent = newAvailability;
@@ -53,7 +64,8 @@ function simpanForm() {
     document.getElementById("pLocation").textContent = newLokasi;
     document.getElementById("pExperience").textContent = newYears + " Tahun";
     document.getElementById("pEmail").textContent = newEmail;
-    formMenu.style.display = "none";
+    formMenu.hidden = true;
+    document.getElementById("btnEdit").setAttribute("aria-expanded", "false");
     document.getElementById("btnEdit").focus();
 }
 
@@ -61,13 +73,11 @@ function showMenu() {
     var menu = document.getElementById("menu");
     var box = document.getElementById("box-profile");
 
-    if (menu.style.display === "block") {
-        menu.style.display = "none";
-        box.style.paddingTop = "0px";
-    } else {
-        menu.style.display = "block";
-        box.style.paddingTop = "125px";
-    }
+    var terbuka = menu.style.display === "block";
+    menu.style.display = terbuka ? "none" : "block";
+    box.style.paddingTop = terbuka ? "0px" : "125px";
+    document.getElementById("btnMenu").setAttribute(
+        "aria-expanded", String(!terbuka));
 }
 
 // Fungsi untuk mengambil parameter dari URL (logika murni teruji
@@ -110,12 +120,14 @@ if (ProfileLogic.emailValid(email)) {
 
 
 // Handler tanpa atribut inline (CSP ketat, audit #14).
-document.getElementById("btnMenu").addEventListener("click", function (e) {
-    e.preventDefault();
-    showMenu();
-});
+document.getElementById("btnMenu").addEventListener("click", showMenu);
 document.getElementById("btnEdit").addEventListener("click", editForm);
-document.getElementById("btnSubmit").addEventListener("click", simpanForm);
+// Satu jalur simpan untuk tombol SUBMIT dan Enter: tanpa reload
+// GET/query string (issue #10).
+document.getElementById("formProfil").addEventListener("submit", function (e) {
+    e.preventDefault();
+    simpanForm();
+});
 
 // Data pribadi dari query string tidak boleh menetap di URL/riwayat:
 // bersihkan sesudah dibaca (audit #14).

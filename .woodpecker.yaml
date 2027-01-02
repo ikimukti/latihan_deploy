@@ -17,6 +17,10 @@ steps:
       - "! grep -rnE 'onclick=|<script>' index.html blog.html"
       - grep -q 'Content-Security-Policy' index.html && grep -q 'Content-Security-Policy' blog.html
       - grep -q 'history.replaceState' asset/js/profile.js
+      - grep -q '<main id="isi-utama">' index.html && grep -q '<main id="isi-utama">' blog.html
+      - grep -q 'class="skip-link"' index.html && grep -q 'aria-live="polite"' index.html
+      - "! grep -rn 'background-image' asset/css/styleVALUEJS.css"
+      - grep -q '^.DS_Store$' .gitignore
       - echo "static checks ok"
   - name: test-logika
     image: node:22-alpine

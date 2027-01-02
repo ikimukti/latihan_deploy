@@ -10,10 +10,11 @@
     <link rel="stylesheet" href="asset/css/styleVALUEJS.css">
     <link rel="icon" type="image/jpeg" href="asset/image/download.jpeg">
 </head>
-<body>
+<body class="halaman-profil">
+    <a class="skip-link" href="#isi-utama">Lewati ke isi utama</a>
     <nav>
         <div class="menu-mobile">
-            <a href="#" id="btnMenu">menu</a>
+            <button type="button" id="btnMenu" aria-expanded="false" aria-controls="menu">menu</button>
         </div>
         <ul id="menu">
             <li>
@@ -34,14 +35,15 @@
         </ul>
     </nav>
 
+    <main id="isi-utama">
     <section id="box-profile">
         <div class="img-profile">
-            <div class="photo" role="img" aria-label="Foto profil Firmansyah Mukti Wijaya"></div>
+            <img class="photo" src="asset/image/download.jpeg" alt="Foto profil Firmansyah Mukti Wijaya" width="200" height="200">
         </div>
         <div class="description">
             <h1 id="pName">Firmansyah Mukti Wijaya</h1>
             <p id="pRole">Front End Designer</p>
-            <a href="#input-form" class="button bg-blue" id="btnEdit">Edit</a>
+            <button type="button" class="button bg-blue" id="btnEdit" aria-expanded="false" aria-controls="input-form">Edit</button>
             <a href="#" class="button border-green">Resume</a>
         </div>
         <div class="information">
@@ -68,41 +70,43 @@
         </div>
     </section>
 
-    <section id="input-form">
-        <form method="GET" action="#">
+    <section id="input-form" hidden>
+        <form id="formProfil" novalidate>
+            <p id="formError" class="form-error" role="alert" aria-live="polite" hidden></p>
             <div class="form">
                 <label for="inpName">Nama</label>
-                <input id="inpName" type="text" name="nama" placeholder="masukkan nama anda" autocomplete="name" maxlength="100">
+                <input id="inpName" aria-describedby="formError" type="text" name="nama" placeholder="masukkan nama anda" autocomplete="name" maxlength="100">
             </div>   
             <div class="form">
                 <label for="inpRole">Role</label>
-                <input id="inpRole" type="text" name="role" maxlength="100">
+                <input id="inpRole" aria-describedby="formError" type="text" name="role" maxlength="100">
             </div>  
             <div class="form">
                 <label for="inpAvailability">Availability</label>
-                <input id="inpAvailability" type="text" name="availability" maxlength="100">
+                <input id="inpAvailability" aria-describedby="formError" type="text" name="availability" maxlength="100">
             </div>  
             <div class="form">
                 <label for="inpUsia">Usia</label>
-                <input id="inpUsia" type="number" name="usia" min="0" max="150" inputmode="numeric">
+                <input id="inpUsia" aria-describedby="formError" type="number" name="usia" min="0" max="150" inputmode="numeric">
             </div>  
             <div class="form">
                 <label for="inpLokasi">Lokasi</label>
-                <input id="inpLokasi" type="text" name="lokasi" maxlength="100">
+                <input id="inpLokasi" aria-describedby="formError" type="text" name="lokasi" maxlength="100">
             </div>  
             <div class="form">
                 <label for="inpYears">Years Experience</label>
-                <input id="inpYears" type="number" name="experience" min="0" max="100" inputmode="numeric">
+                <input id="inpYears" aria-describedby="formError" type="number" name="experience" min="0" max="100" inputmode="numeric">
             </div>  
             <div class="form">
                 <label for="inpEmail">Email</label>
-                <input id="inpEmail" type="email" name="email" autocomplete="email" maxlength="254">
+                <input id="inpEmail" aria-describedby="formError" type="email" name="email" autocomplete="email" maxlength="254">
             </div>            
             <div class="form">
-                <input type="button" id="btnSubmit" value="SUBMIT" class="bg-green">
+                <input type="submit" id="btnSubmit" value="SUBMIT" class="bg-green">
             </div>
         </form>
     </section>
+    </main>
 
     <script src="asset/js/profile-logic.js"></script>
     <script src="asset/js/profile.js"></script>
