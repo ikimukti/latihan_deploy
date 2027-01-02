@@ -303,6 +303,7 @@ section#box-profile{
 
 .img-profile .photo{
     height: 100%;
+    background-image: url('../image/download.jpeg');
     background-size: 100%;
     background-repeat: no-repeat;
     background-position: 0px -20px;
