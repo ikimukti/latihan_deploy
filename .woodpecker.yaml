@@ -1,12 +1,26 @@
+# CI Woodpecker ci.dijoki.in — GitHub Actions mati (kebijakan pemilik).
+# Gate: struktur/CSP statis + test logika form/parameter URL
+# (node --test, issue #17). Ini CI saja, BUKAN deploy: target
+# hosting belum diputuskan pemilik (issue #8).
+when:
+  - event: [push, pull_request]
+
 steps:
-  - name: smoke
-    image: alpine:3.25.1
+  - name: static
+    # Alpine 3.25 didukung sampai 2028-11-01; perbarui tag+digest bersamaan.
+    image: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     commands:
       - test -f index.html && test -f blog.html && test -f asset/css/styleVALUEJS.css && test -f asset/image/download.jpeg
       - grep -q '<!DOCTYPE html>' index.html && grep -q '<!DOCTYPE html>' blog.html
       - grep -q 'asset/css/styleVALUEJS.css' index.html && grep -q 'asset/css/styleVALUEJS.css' blog.html
-      - "! grep -rn innerHTML index.html blog.html asset/js/profile.js"
+      - "! grep -rn innerHTML index.html blog.html asset/js/profile.js asset/js/profile-logic.js"
       - "! grep -rnE 'onclick=|<script>' index.html blog.html"
       - grep -q 'Content-Security-Policy' index.html && grep -q 'Content-Security-Policy' blog.html
       - grep -q 'history.replaceState' asset/js/profile.js
       - echo "static checks ok"
+  - name: test-logika
+    image: node:22-alpine
+    commands:
+      - node --check asset/js/profile-logic.js
+      - node --check asset/js/profile.js
+      - node --test tests/profile-logic.test.js

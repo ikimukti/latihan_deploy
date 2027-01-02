@@ -12,13 +12,18 @@ Repo latihan/personal. Isi terakhir sebelum audit 2026-12-28 adalah commit 2023-
 - `blog.html` — halaman blog contoh (isi masih lorem ipsum).
 - `asset/css/styleVALUEJS.css` — stylesheet bersama kedua halaman.
 - `asset/image/download.jpeg` — foto profil.
-- `.woodpecker.yaml` — pipeline CI lokal (pemeriksaan statis ringan).
+- `asset/js/profile-logic.js` — logika murni form/parameter URL (teruji).
+- `tests/profile-logic.test.js` — test `node --test tests/profile-logic.test.js` (tanpa dependensi).
+- `.woodpecker.yaml` — CI Woodpecker: pemeriksaan statis + `node --test`.
+  CI ini **bukan deploy**: target hosting/URL produksi belum diputuskan
+  pemilik (issue #8), jadi tidak ada klaim situs ter-deploy.
 
 ## Menjalankan lokal
 
 Sajikan folder ini dengan static file server apa pun, lalu buka `index.html`, misalnya:
 
 ```bash
+node --test tests/profile-logic.test.js          # test logika form/parameter URL
 python3 -m http.server 8000
 # buka http://localhost:8000/
 ```
